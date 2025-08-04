@@ -1,0 +1,23 @@
+# Arquivo de Configuração Principal do Projeto
+
+paths:
+  raw_data: "data/raw/data.parquet" # Dados brutos dos comentários
+  processed_data: "data/processed/clean_data_labeled.parquet" # Dados processados
+params:
+  weak_labeling:
+    # Frases de alta precisão (menor cobertura, menos ruído)
+    elogio_phrases: ['conteúdo de qualidade', 'excelente trabalho', 'parabéns pelo vídeo', 'ótima edição', 'boa dica', 'vídeo incrível', 'muito bom', 'trabalho incrível']
+    hate_phrases: ['qualidade péssima', 'vídeo péssimo', 'ninguém te aguenta', 'vai se f*']
+    sugestao_phrases: ['faz um vídeo sobre', 'poderia falar sobre', 'sugestão:', 'grava sobre', 'fala de', 'petição para', 'seria legal se', 'uma ideia seria', 'gostaria de ver']
+
+    # Palavras individuais de menor precisão (maior cobertura, mais ruído)
+    elogio_words: ['amei', 'parabéns', 'adoro', 'melhor', 'incrível', 'obrigado', 'excelente', 'ótimo', 'show', 'top', 'legal', 'fantástico', 'sensacional', 'maravilhoso', 'interessante', 'kkk', 'haha']
+    hate_words: ['horrível', 'péssimo', 'lixo', 'ruim', 'detestei', 'ridículo', 'burro', 'nojento', 'idiota', 'merda', 'unsub']
+    sugestao_words: ['sugiro', 'faltou', 'melhorar', 'ideia','poderia']
+
+snorkel_params:
+  classes:
+    - "HATE"
+    - "SUGESTAO"
+    - "ELOGIO"
+    - "ENGAJAMENTO"

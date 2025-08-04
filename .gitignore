@@ -1,0 +1,10 @@
+# Ambiente virtual
+MBA_tcc_env/
+
+# Ignora todos os arquivos dentro de data/, mas mantém as subpastas com .gitkeep
+data/**/*
+!data/**/.gitkeep
+!data/**/
+
+# Ignora apenas a pasta __pycache__ dentro de src/
+src/__pycache__/
